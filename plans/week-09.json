@@ -13,7 +13,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-11-25",
-        "2026-11-26"
+        "2026-11-26",
+        "2026-11-28"
       ]
     },
     {
@@ -32,14 +33,18 @@
       "area": "英語",
       "title": "独り言英語を話す",
       "targetPerWeek": 3,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-28"
+      ]
     },
     {
       "id": "week-09-action-04",
       "area": "英語",
       "title": "日本人と週2回以上遊ばない",
       "targetPerWeek": 1,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-28"
+      ]
     },
     {
       "id": "week-09-action-05",
