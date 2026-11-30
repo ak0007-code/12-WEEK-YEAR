@@ -80,7 +80,9 @@
       "title": "運動する",
       "titleEn": "Exercise",
       "targetPerWeek": 3,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "week-10-action-10",
@@ -88,7 +90,9 @@
       "title": "昼間にリラックスしすぎない",
       "titleEn": "Don't over-relax during the day",
       "targetPerWeek": 5,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "week-10-action-11",
@@ -96,7 +100,9 @@
       "title": "マインドフルネスをする",
       "titleEn": "Practice mindfulness",
       "targetPerWeek": 4,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "week-10-action-12",
