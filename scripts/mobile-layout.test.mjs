@@ -18,8 +18,8 @@ test("mobile checkboxes are vertically centered beside full-width content", () =
 });
 
 test("the page requests the mobile layout stylesheet version", () => {
-  assert.match(index, /styles\.css\?v=20261130-1/);
-  assert.match(library, /styles\.css\?v=20261130-1/);
+  assert.match(index, /styles\.css\?v=20261130-2/);
+  assert.match(library, /styles\.css\?v=20261130-2/);
 });
 
 test("Notes action is shown in the mobile header without Insight", () => {

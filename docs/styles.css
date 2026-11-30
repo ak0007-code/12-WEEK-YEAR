@@ -34,6 +34,10 @@ button, input { font: inherit; }
 .topbar-actions {
   display: flex;
   flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: stretch;
+  justify-content: space-between;
   gap: 8px;
 }
 
@@ -181,22 +185,22 @@ body.sheet-open {
   display: inline-flex;
   align-items: stretch;
   flex: 0 0 auto;
-  min-height: 46px;
-  padding: 3px;
+  min-height: 32px;
+  padding: 2px;
   border: 1px solid #cfc7bb;
-  border-radius: 14px;
+  border-radius: 999px;
   background: rgba(255,255,255,.7);
   box-shadow: 0 5px 15px rgba(59, 50, 38, .05);
 }
 
 .language-switch button {
-  min-width: 38px;
+  min-width: 36px;
   padding: 0 8px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 999px;
   color: #6f685f;
   background: transparent;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .04em;
   cursor: pointer;
@@ -207,7 +211,7 @@ body.sheet-open {
   background: #2b2c29;
 }
 
-.library-toolbar .language-switch { justify-self: end; min-height: 40px; }
+.library-toolbar .language-switch { justify-self: end; align-self: start; }
 
 .library-notice {
   margin: 0 0 16px;
@@ -430,7 +434,6 @@ h1 { margin: 0; font-family: Georgia, "Yu Mincho", serif; font-size: clamp(34px,
 @media (max-width: 599px) {
   .topbar { align-items: center; }
   .library-open { min-height: 42px; padding: 0 12px; }
-  .language-switch { min-height: 42px; }
   .language-switch button { min-width: 34px; padding: 0 6px; }
   .check-row { gap: 10px; align-items: center; padding: 12px; }
   .check-content { grid-template-columns: 1fr; gap: 9px; }
