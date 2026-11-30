@@ -2,14 +2,20 @@ export const NOTES = [
   {
     id: "character",
     title: "人間性",
+    titleEn: "Character",
     description: "目指す人間性とIf–Thenルール",
-    fileName: "人間性.md"
+    descriptionEn: "The character I aim for and my If–Then rules",
+    fileName: "人間性.md",
+    fileNameEn: "character.md"
   },
   {
     id: "english-direction",
     title: "英語学習の方向性",
+    titleEn: "English Learning Direction",
     description: "研究の振り返りと行動への落とし込み",
-    fileName: "英語学習の方向性.md"
+    descriptionEn: "What the research says and how I turn it into action",
+    fileName: "英語学習の方向性.md",
+    fileNameEn: "english-learning-direction.md"
   }
 ];
 
@@ -18,6 +24,7 @@ export const INSIGHTS = [
     id: "health",
     title: "Health",
     description: "心と身体の健康に関する重要な気づき",
+    descriptionEn: "Key insights on mental and physical health",
     fileName: "Health.md"
   }
 ];
@@ -29,7 +36,9 @@ export const LIBRARIES = {
     items: NOTES,
     basePath: "./notes",
     emptyMessage: "このノートにはまだ内容がありません。",
-    errorMessage: "ノートを読み込めませんでした。"
+    emptyMessageEn: "This note has no content yet.",
+    errorMessage: "ノートを読み込めませんでした。",
+    errorMessageEn: "Could not load the note."
   },
   insights: {
     id: "insights",
@@ -37,7 +46,9 @@ export const LIBRARIES = {
     items: INSIGHTS,
     basePath: "./insights",
     emptyMessage: "この分野にはまだInsightがありません。",
-    errorMessage: "Insightを読み込めませんでした。"
+    emptyMessageEn: "This area has no insights yet.",
+    errorMessage: "Insightを読み込めませんでした。",
+    errorMessageEn: "Could not load the insight."
   }
 };
 
@@ -59,9 +70,17 @@ export function getLibraryItem(library, id) {
   return library?.items?.find((item) => item.id === id) ?? null;
 }
 
-export function getLibraryItemUrl(library, item) {
+export function hasEnglishVersion(item) {
+  return typeof item?.fileNameEn === "string" && item.fileNameEn.length > 0;
+}
+
+// English translations live in `<basePath>/en/`; items without one fall back to the Japanese file.
+export function getLibraryItemUrl(library, item, language = "ja") {
   if (!library?.basePath) throw new TypeError("library must have a basePath");
   if (!item?.fileName) throw new TypeError("item must have a fileName");
+  if (language === "en" && hasEnglishVersion(item)) {
+    return `${library.basePath}/en/${encodeURIComponent(item.fileNameEn)}`;
+  }
   return `${library.basePath}/${encodeURIComponent(item.fileName)}`;
 }
 

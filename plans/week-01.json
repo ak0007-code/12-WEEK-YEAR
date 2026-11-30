@@ -8,6 +8,7 @@
       "id": "week-01-action-01",
       "area": "英語",
       "title": "3時間以上英語を勉強する",
+      "titleEn": "Study English for 3+ hours",
       "targetPerWeek": 7,
       "completedDays": [
         "2026-09-28",
@@ -22,6 +23,7 @@
       "id": "week-01-action-02",
       "area": "英語",
       "title": "英語学習のポイントを書き出す",
+      "titleEn": "Write down my English learning takeaways",
       "targetPerWeek": 4,
       "completedDays": [
         "2026-09-28",
@@ -35,6 +37,7 @@
       "id": "week-01-action-03",
       "area": "英語",
       "title": "PodText理解度テストをする",
+      "titleEn": "Do a PodText comprehension test",
       "targetPerWeek": 3,
       "completedDays": [
         "2026-09-28",
@@ -46,6 +49,7 @@
       "id": "week-01-action-04",
       "area": "英語",
       "title": "Repeatifyで復習する",
+      "titleEn": "Review with Repeatify",
       "targetPerWeek": 7,
       "completedDays": [
         "2026-09-28",
@@ -60,6 +64,7 @@
       "id": "week-01-action-05",
       "area": "英語",
       "title": "CELPIPリスニングテストを受ける",
+      "titleEn": "Take a CELPIP Listening test",
       "targetPerWeek": 1,
       "completedDays": [
         "2026-09-30"
@@ -69,6 +74,7 @@
       "id": "week-01-action-06",
       "area": "英語",
       "title": "CELPIPスピーキングテスト（Speechaceでも可）を受ける",
+      "titleEn": "Take a CELPIP Speaking test (Speechace is OK)",
       "targetPerWeek": 1,
       "completedDays": [
         "2026-10-04"
@@ -78,6 +84,7 @@
       "id": "week-01-action-07",
       "area": "英語",
       "title": "HelloTalkで疲労度を測る",
+      "titleEn": "Rate my fatigue after HelloTalk",
       "targetPerWeek": 1,
       "completedDays": [
         "2026-10-03"
@@ -87,6 +94,7 @@
       "id": "week-01-action-08",
       "area": "英語",
       "title": "ボランティアをする",
+      "titleEn": "Volunteer",
       "targetPerWeek": 1,
       "completedDays": [
         "2026-09-29"
@@ -96,6 +104,7 @@
       "id": "week-01-action-09",
       "area": "英語",
       "title": "日本人と週2回以上遊ばない",
+      "titleEn": "Don't hang out with Japanese people twice or more a week",
       "targetPerWeek": 1,
       "completedDays": [
         "2026-10-03"
@@ -105,6 +114,7 @@
       "id": "week-01-action-10",
       "area": "仕事",
       "title": "2時までに仕事を始める",
+      "titleEn": "Start work by 2:00",
       "targetPerWeek": 5,
       "completedDays": [
         "2026-09-28",
@@ -115,6 +125,7 @@
       "id": "week-01-action-11",
       "area": "仕事",
       "title": "9時までに仕事を終える",
+      "titleEn": "Finish work by 9:00",
       "targetPerWeek": 5,
       "completedDays": [
         "2026-09-28",
@@ -128,6 +139,7 @@
       "id": "week-01-action-12",
       "area": "仕事",
       "title": "仕事の終わりに終了の儀式をする（残件、今日は何がうまくいったか、明日よりよくするにはどうするか、明日の予定、仕事用スマホの電源を切る、PCを閉じる、プライベート用スマホを休止時間にする）",
+      "titleEn": "Do a shutdown ritual at the end of work (open tasks, what went well today, how to make tomorrow better, tomorrow's schedule, turn off the work phone, close the PC, set the personal phone to Downtime)",
       "targetPerWeek": 5,
       "completedDays": [
         "2026-09-28",
@@ -140,6 +152,7 @@
       "id": "week-01-action-13",
       "area": "健康",
       "title": "朝にコミュニティセンターのジムに行く",
+      "titleEn": "Go to the community centre gym in the morning",
       "targetPerWeek": 3,
       "completedDays": [
         "2026-09-28",
@@ -151,6 +164,7 @@
       "id": "week-01-action-14",
       "area": "健康",
       "title": "昼間にリラックスしすぎない",
+      "titleEn": "Don't over-relax during the day",
       "targetPerWeek": 5,
       "completedDays": [
         "2026-09-28",
@@ -165,6 +179,7 @@
       "id": "week-01-action-15",
       "area": "健康",
       "title": "顔に異常が出てないかチェックする",
+      "titleEn": "Check my face for any skin problems",
       "targetPerWeek": 2,
       "completedDays": [
         "2026-09-28",
@@ -175,6 +190,7 @@
       "id": "week-01-action-16",
       "area": "健康",
       "title": "マインドフルネスをする",
+      "titleEn": "Practice mindfulness",
       "targetPerWeek": 4,
       "completedDays": [
         "2026-09-28",
@@ -188,6 +204,7 @@
       "id": "week-01-action-17",
       "area": "健康",
       "title": "22時までにはお風呂を上がる",
+      "titleEn": "Be out of the bath by 22:00",
       "targetPerWeek": 5,
       "completedDays": [
         "2026-09-29",
@@ -199,6 +216,7 @@
       "id": "week-01-action-18",
       "area": "健康",
       "title": "Apple Watchで睡眠スコアを測る",
+      "titleEn": "Track sleep score with Apple Watch",
       "targetPerWeek": 3,
       "completedDays": [
         "2026-09-30"
@@ -208,6 +226,7 @@
       "id": "week-01-action-19",
       "area": "健康",
       "title": "ジュース・アイス・お菓子・揚げ物を食べない",
+      "titleEn": "No juice, ice cream, snacks, or fried food",
       "targetPerWeek": 7,
       "completedDays": [
         "2026-09-29",
@@ -222,6 +241,7 @@
       "id": "week-01-action-20",
       "area": "健康",
       "title": "週末に1時間以上のホワイトスペースを作る（スマホ・PCなしでぼーっとする）",
+      "titleEn": "Make 1+ hour of white space on the weekend (zone out with no phone or PC)",
       "targetPerWeek": 1,
       "completedDays": [
         "2026-10-03"
@@ -231,6 +251,7 @@
       "id": "week-01-action-21",
       "area": "人間性",
       "title": "人間性ノートを確認する",
+      "titleEn": "Review the Character note",
       "targetPerWeek": 7,
       "completedDays": [
         "2026-09-28",

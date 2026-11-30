@@ -43,10 +43,11 @@ jobs:
       - name: Build static site
         if: steps.plans.outputs.present == 'true'
         run: |
-          mkdir -p _site/plans _site/notes _site/insights
+          mkdir -p _site/plans _site/notes/en _site/insights
           cp -R docs/. _site/
           cp plans/week-*.json _site/plans/
           cp notes/*.md _site/notes/
+          cp notes/en/*.md _site/notes/en/
           cat Health/FOOD.md Health/EXERCISE.md Health/SLEEP.md Health/BEAUTY.md > _site/insights/Health.md
       - uses: actions/configure-pages@v5
         if: steps.plans.outputs.present == 'true'

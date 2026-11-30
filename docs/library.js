@@ -2,20 +2,31 @@ import {
   getLibrary,
   getLibraryItem,
   getLibraryItemUrl,
+  hasEnglishVersion,
   hasReadableContent,
   parseNoteMarkdown
-} from "./note-core.mjs?v=20260831-1";
+} from "./note-core.mjs?v=20261130-1";
+import {
+  applyStaticText,
+  loadLanguage,
+  localize,
+  setupLanguageSwitch,
+  t
+} from "./i18n.mjs?v=20261130-1";
 
 const params = new URLSearchParams(location.search);
 const library = getLibrary(params.get("type"));
 const item = getLibraryItem(library, params.get("id"));
+let language = loadLanguage();
+let loadToken = 0;
 
 const elements = {
   back: document.querySelector("#library-back"),
   title: document.querySelector("#library-title"),
   menu: document.querySelector("#library-menu"),
   reader: document.querySelector("#library-reader"),
-  error: document.querySelector("#library-error")
+  error: document.querySelector("#library-error"),
+  notice: document.querySelector("#library-notice")
 };
 
 function appendInlineText(parent, segments) {
@@ -81,48 +92,65 @@ function createBlock(block) {
 }
 
 function renderMenu() {
-  elements.title.textContent = library.title;
+  elements.title.textContent = localize(library, "title", language);
   elements.menu.replaceChildren(...library.items.map((entry) => {
     const link = document.createElement("a");
     link.className = "note-card";
     link.href = `./library.html?type=${encodeURIComponent(library.id)}&id=${encodeURIComponent(entry.id)}`;
     const title = document.createElement("strong");
-    title.textContent = entry.title;
+    title.textContent = localize(entry, "title", language);
     const detail = document.createElement("span");
-    detail.textContent = entry.description;
+    detail.textContent = localize(entry, "description", language);
     link.append(title, detail);
     return link;
   }));
 }
 
 async function renderItem() {
-  elements.title.textContent = item.title;
+  const token = ++loadToken;
+  const fallback = language === "en" && !hasEnglishVersion(item);
+  elements.title.textContent = localize(item, "title", language);
+  document.title = `${elements.title.textContent} · 12 Week Year`;
   elements.back.href = `./library.html?type=${encodeURIComponent(library.id)}`;
-  elements.back.textContent = `← ${library.title}`;
+  elements.back.textContent = `← ${localize(library, "title", language)}`;
   elements.menu.hidden = true;
+  elements.error.hidden = true;
+  elements.notice.hidden = !fallback;
   elements.reader.hidden = false;
-  elements.reader.textContent = "読み込み中…";
+  elements.reader.lang = fallback ? "ja" : language;
+  elements.reader.textContent = t(language, "loading");
 
   try {
-    const response = await fetch(getLibraryItemUrl(library, item));
+    const response = await fetch(getLibraryItemUrl(library, item, language));
     if (!response.ok) throw new Error();
     const blocks = parseNoteMarkdown(await response.text());
+    if (token !== loadToken) return;
     elements.reader.replaceChildren(...blocks.map(createBlock));
     if (!hasReadableContent(blocks)) {
       const empty = document.createElement("p");
       empty.className = "library-empty";
-      empty.textContent = library.emptyMessage;
+      empty.textContent = localize(library, "emptyMessage", language);
       elements.reader.append(empty);
     }
   } catch {
+    if (token !== loadToken) return;
     elements.reader.hidden = true;
     elements.error.hidden = false;
-    elements.error.textContent = library.errorMessage;
+    elements.error.textContent = localize(library, "errorMessage", language);
   }
 }
 
-if (item) {
-  renderItem();
-} else {
-  renderMenu();
+function render() {
+  applyStaticText(document, language);
+  if (item) {
+    renderItem();
+  } else {
+    renderMenu();
+  }
 }
+
+setupLanguageSwitch(document, language, (next) => {
+  language = next;
+  render();
+});
+render();

@@ -1,28 +1,38 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f6f3ed">
-    <meta name="description" content="12 Week YearのNotes閲覧画面">
+    <meta name="description" content="12 Week Year notes reader" data-i18n-content="libraryDescription">
     <title>12 Week Year Library</title>
-    <link rel="stylesheet" href="./styles.css?v=20260831-1">
+    <script>
+      try {
+        if (localStorage.getItem("12-week-year:language:v1") === "ja") document.documentElement.lang = "ja";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261130-1">
   </head>
   <body class="library-page">
     <main class="library-shell">
       <header class="library-toolbar">
         <a id="library-back" class="library-back" href="./">← Check</a>
-        <div>
+        <div class="library-heading">
           <p class="eyebrow">12 WEEK YEAR</p>
           <h1 id="library-title">Library</h1>
+        </div>
+        <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="languageSwitch">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="ja" aria-pressed="false">JA</button>
         </div>
       </header>
 
       <p id="library-error" class="error" hidden></p>
-      <section id="library-menu" class="library-menu" aria-label="資料を選択"></section>
+      <p id="library-notice" class="library-notice" data-i18n="japaneseOnly" hidden>This document is only available in Japanese.</p>
+      <section id="library-menu" class="library-menu" aria-label="Select a document" data-i18n-aria-label="libraryMenu"></section>
       <article id="library-reader" class="library-reader" hidden></article>
     </main>
 
-    <script type="module" src="./library.js?v=20260831-1"></script>
+    <script type="module" src="./library.js?v=20261130-1"></script>
   </body>
 </html>

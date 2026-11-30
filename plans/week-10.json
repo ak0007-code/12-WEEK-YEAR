@@ -8,6 +8,7 @@
       "id": "week-10-action-01",
       "area": "英語",
       "title": "3時間以上英語を勉強する",
+      "titleEn": "Study English for 3+ hours",
       "targetPerWeek": 7,
       "completedDays": []
     },
@@ -15,6 +16,7 @@
       "id": "week-10-action-02",
       "area": "英語",
       "title": "英語学習のポイントを書き出す",
+      "titleEn": "Write down my English learning takeaways",
       "targetPerWeek": 4,
       "completedDays": []
     },
@@ -22,6 +24,7 @@
       "id": "week-10-action-03",
       "area": "英語",
       "title": "地域社会とのInteractのメモを読む",
+      "titleEn": "Read my note on interacting with the local community",
       "targetPerWeek": 4,
       "completedDays": []
     },
@@ -29,6 +32,7 @@
       "id": "week-10-action-04",
       "area": "英語",
       "title": "日本人と週2回以上遊ばない",
+      "titleEn": "Don't hang out with Japanese people twice or more a week",
       "targetPerWeek": 1,
       "completedDays": []
     },
@@ -36,6 +40,7 @@
       "id": "week-10-action-05",
       "area": "英語",
       "title": "ボランティアをする",
+      "titleEn": "Volunteer",
       "targetPerWeek": 1,
       "completedDays": []
     },
@@ -43,6 +48,7 @@
       "id": "week-10-action-06",
       "area": "英語",
       "title": "独り言英語を話す",
+      "titleEn": "Talk to myself in English",
       "targetPerWeek": 3,
       "completedDays": []
     },
@@ -50,6 +56,7 @@
       "id": "week-10-action-07",
       "area": "英語",
       "title": "AI-StudyのMemoとGoToMarket以外では日本語を使わない",
+      "titleEn": "Don't use Japanese except for AI-Study memos and GoToMarket",
       "targetPerWeek": 7,
       "completedDays": []
     },
@@ -57,6 +64,7 @@
       "id": "week-10-action-08",
       "area": "心体",
       "title": "9時までに仕事を終える",
+      "titleEn": "Finish work by 9:00",
       "targetPerWeek": 4,
       "completedDays": []
     },
@@ -64,6 +72,7 @@
       "id": "week-10-action-09",
       "area": "心体",
       "title": "運動する",
+      "titleEn": "Exercise",
       "targetPerWeek": 3,
       "completedDays": []
     },
@@ -71,6 +80,7 @@
       "id": "week-10-action-10",
       "area": "心体",
       "title": "昼間にリラックスしすぎない",
+      "titleEn": "Don't over-relax during the day",
       "targetPerWeek": 5,
       "completedDays": []
     },
@@ -78,6 +88,7 @@
       "id": "week-10-action-11",
       "area": "心体",
       "title": "マインドフルネスをする",
+      "titleEn": "Practice mindfulness",
       "targetPerWeek": 4,
       "completedDays": []
     },
@@ -85,6 +96,7 @@
       "id": "week-10-action-12",
       "area": "心体",
       "title": "平日に22時までにお風呂を上がる",
+      "titleEn": "Be out of the bath by 22:00 on weekdays",
       "targetPerWeek": 4,
       "completedDays": []
     },
@@ -92,6 +104,7 @@
       "id": "week-10-action-13",
       "area": "心体",
       "title": "平日に23:30までにイヤホンを付けてリラックスモードに入る",
+      "titleEn": "Put on earphones and switch to relax mode by 23:30 on weekdays",
       "targetPerWeek": 4,
       "completedDays": []
     },
@@ -99,6 +112,7 @@
       "id": "week-10-action-14",
       "area": "心体",
       "title": "Apple Watchで睡眠スコアを測る",
+      "titleEn": "Track sleep score with Apple Watch",
       "targetPerWeek": 3,
       "completedDays": []
     },
@@ -106,6 +120,7 @@
       "id": "week-10-action-15",
       "area": "心体",
       "title": "ジュース・アイス・お菓子・揚げ物を食べない",
+      "titleEn": "No juice, ice cream, snacks, or fried food",
       "targetPerWeek": 7,
       "completedDays": []
     },
@@ -113,6 +128,7 @@
       "id": "week-10-action-16",
       "area": "人間性",
       "title": "人間性ノートを確認する",
+      "titleEn": "Review the Character note",
       "targetPerWeek": 7,
       "completedDays": []
     }

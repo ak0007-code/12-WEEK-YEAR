@@ -1,13 +1,18 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f6f3ed">
-    <meta name="description" content="12 Week Yearのスマートフォン用デイリーチェック画面">
+    <meta name="description" content="Daily 12 Week Year check for smartphones" data-i18n-content="pageDescription">
     <meta name="sync-api" content="https://12-week-year-sync.asahi0107wave-094.workers.dev">
     <title>12 Week Year Check</title>
-    <link rel="stylesheet" href="./styles.css?v=20260831-1">
+    <script>
+      try {
+        if (localStorage.getItem("12-week-year:language:v1") === "ja") document.documentElement.lang = "ja";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261130-1">
   </head>
   <body>
     <main class="shell">
@@ -18,15 +23,19 @@
           <p id="period" class="period"></p>
         </div>
         <div class="topbar-actions">
+          <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="languageSwitch">
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <button type="button" data-language="ja" aria-pressed="false">JA</button>
+          </div>
           <button id="notes-open" class="library-open" type="button" data-library="notes" aria-haspopup="dialog">Notes</button>
         </div>
       </header>
 
-      <p id="error" class="error" hidden>データを読み込めませんでした。通信状態を確認して、ページを開き直してください。</p>
+      <p id="error" class="error" data-i18n="loadError" hidden>Could not load the data. Check your connection and reopen the page.</p>
 
       <div id="app" hidden>
-        <nav id="week-tabs" class="week-tabs" aria-label="週を選択"></nav>
-        <nav id="day-tabs" class="day-tabs" aria-label="曜日を選択"></nav>
+        <nav id="week-tabs" class="week-tabs" aria-label="Select a week" data-i18n-aria-label="weekNav"></nav>
+        <nav id="day-tabs" class="day-tabs" aria-label="Select a day" data-i18n-aria-label="dayNav"></nav>
         <section class="day-panel">
           <div id="checklist"></div>
         </section>
@@ -35,10 +44,10 @@
 
     <footer class="save-bar">
       <div>
-        <strong id="sync-status">端末に自動保存済み</strong>
-        <small id="sync-detail">GitHub接続後はREADMEへ自動同期します</small>
+        <strong id="sync-status">Saved on this device</strong>
+        <small id="sync-detail">Syncs to the README once GitHub is connected</small>
       </div>
-      <button id="save" type="button" disabled>GitHubと接続</button>
+      <button id="save" type="button" disabled>Connect GitHub</button>
     </footer>
 
     <div id="library-sheet" class="library-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="library-sheet-title" hidden>
@@ -46,12 +55,12 @@
         <div class="library-sheet-handle" aria-hidden="true"></div>
         <header class="library-sheet-header">
           <h2 id="library-sheet-title"></h2>
-          <button id="library-sheet-close" class="library-sheet-close" type="button" aria-label="閉じる">×</button>
+          <button id="library-sheet-close" class="library-sheet-close" type="button" aria-label="Close" data-i18n-aria-label="close">×</button>
         </header>
         <nav id="library-sheet-list" class="library-sheet-list"></nav>
       </section>
     </div>
 
-    <script type="module" src="./app.js?v=20261126-1"></script>
+    <script type="module" src="./app.js?v=20261130-1"></script>
   </body>
 </html>

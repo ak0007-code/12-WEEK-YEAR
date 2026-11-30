@@ -1,5 +1,4 @@
 import {
-  WEEKDAYS,
   formatMonthDay,
   getActionDisplay,
   getAutomaticSelection,
@@ -10,7 +9,16 @@ import {
   serializeStored,
   setCheck
 } from "./checklist-core.mjs?v=20261126-1";
-import { LIBRARIES } from "./note-core.mjs?v=20260831-1";
+import { LIBRARIES } from "./note-core.mjs?v=20261130-1";
+import {
+  applyStaticText,
+  getAreaLabel,
+  getWeekdays,
+  loadLanguage,
+  localize,
+  setupLanguageSwitch,
+  t
+} from "./i18n.mjs?v=20261130-1";
 
 const AVAILABLE_WEEKS = Array.from({ length: 12 }, (_, index) => index + 1);
 const AREA_ORDER = ["英語", "仕事", "心体", "健康", "人間性"];
@@ -41,13 +49,33 @@ let activeDate;
 let activeDayIndex = 0;
 let syncTimer;
 let syncing = false;
+let language = loadLanguage();
+// Each part is a message key, [key, values], or { text } for raw server/browser messages.
+let syncCopy = { status: "savedLocally", detail: "syncAfterConnect" };
+const librarySheet = { refresh: () => {} };
+
 function getSession() {
   return localStorage.getItem(SESSION_KEY);
 }
 
+function formatCopy(part) {
+  if (part && typeof part === "object" && !Array.isArray(part)) return part.text;
+  const [key, values] = Array.isArray(part) ? part : [part];
+  return t(language, key, values);
+}
+
+function renderSyncCopy() {
+  elements.syncStatus.textContent = formatCopy(syncCopy.status);
+  elements.syncDetail.textContent = formatCopy(syncCopy.detail);
+}
+
 function setSyncCopy(status, detail) {
-  elements.syncStatus.textContent = status;
-  elements.syncDetail.textContent = detail;
+  syncCopy = { status, detail };
+  renderSyncCopy();
+}
+
+function syncError(key) {
+  return Object.assign(new Error(key), { i18nKey: key });
 }
 
 function captureOAuthSession() {
@@ -61,22 +89,22 @@ function captureOAuthSession() {
 function updateSyncButton() {
   if (!SYNC_API) {
     elements.save.disabled = true;
-    elements.save.textContent = "同期設定が必要";
-    setSyncCopy("端末に自動保存済み", "GitHub同期Workerは未設定です");
+    elements.save.textContent = t(language, "syncSetupNeeded");
+    setSyncCopy("savedLocally", "syncNotConfigured");
     return;
   }
   if (plan?.status === "completed") {
     elements.save.disabled = true;
-    elements.save.textContent = "完了済み";
+    elements.save.textContent = t(language, "completed");
     return;
   }
   if (plan?.status !== "active") {
     elements.save.disabled = true;
-    elements.save.textContent = "計画前";
+    elements.save.textContent = t(language, "notPlanned");
     return;
   }
   elements.save.disabled = false;
-  elements.save.textContent = getSession() ? "今すぐ同期" : "GitHubと接続";
+  elements.save.textContent = t(language, getSession() ? "syncNow" : "connectGitHub");
 }
 
 async function syncCurrentState({ keepalive = false } = {}) {
@@ -84,7 +112,7 @@ async function syncCurrentState({ keepalive = false } = {}) {
   if (!SYNC_API || syncing || plan?.status !== "active") return;
   const session = getSession();
   if (!session) {
-    setSyncCopy("端末に自動保存済み", "GitHubへ接続するとREADMEへ自動同期します");
+    setSyncCopy("savedLocally", "connectToSync");
     updateSyncButton();
     return;
   }
@@ -93,7 +121,7 @@ async function syncCurrentState({ keepalive = false } = {}) {
   elements.save.disabled = true;
   const syncWeek = plan.week;
   const sentState = states.get(syncWeek);
-  setSyncCopy("GitHubへ同期中…", `Week ${syncWeek}の変更を保存しています`);
+  setSyncCopy("syncing", ["savingWeek", { week: syncWeek }]);
   try {
     const response = await fetch(`${SYNC_API}/api/sync`, {
       method: "POST",
@@ -103,15 +131,15 @@ async function syncCurrentState({ keepalive = false } = {}) {
     });
     if (response.status === 401) {
       localStorage.removeItem(SESSION_KEY);
-      throw new Error("GitHubへ再接続してください");
+      throw syncError("reconnect");
     }
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error ?? "同期に失敗しました");
+    if (!response.ok) throw result.error ? new Error(result.error) : syncError("syncFailed");
     // 同期中に新しい変更がなければ未同期フラグを下ろす(あれば次の同期で送る)
     if (states.get(syncWeek) === sentState) persist(syncWeek, false);
-    setSyncCopy("GitHubと同期済み", result.changed ? "READMEを更新しました" : "変更はありません");
+    setSyncCopy("synced", result.changed ? "readmeUpdated" : "noChanges");
   } catch (error) {
-    setSyncCopy("端末には保存済み", error.message);
+    setSyncCopy("savedLocallyOnly", error.i18nKey ?? { text: error.message });
   } finally {
     syncing = false;
     updateSyncButton();
@@ -121,7 +149,7 @@ async function syncCurrentState({ keepalive = false } = {}) {
 function scheduleSync() {
   clearTimeout(syncTimer);
   if (!SYNC_API || plan?.status !== "active") return;
-  setSyncCopy("端末に自動保存済み", getSession() ? "まもなくGitHubへ同期します" : "GitHubへの接続が必要です");
+  setSyncCopy("savedLocally", getSession() ? "syncingSoon" : "connectionNeeded");
   syncTimer = setTimeout(syncCurrentState, SYNC_DELAY_MS);
 }
 
@@ -134,10 +162,10 @@ async function checkConnection() {
     });
     if (!response.ok) throw new Error();
     const result = await response.json();
-    setSyncCopy("GitHub接続済み", `${result.login}としてREADMEへ自動同期します`);
+    setSyncCopy("connected", ["syncingAs", { login: result.login }]);
   } catch {
     localStorage.removeItem(SESSION_KEY);
-    setSyncCopy("端末に自動保存済み", "GitHubへ再接続してください");
+    setSyncCopy("savedLocally", "reconnect");
   }
   updateSyncButton();
 }
@@ -163,7 +191,7 @@ function persist(week = plan.week, dirty = meta.get(week).dirty) {
   try {
     localStorage.setItem(storageKey(week), JSON.stringify(serializeStored(states.get(week), meta.get(week).base, dirty)));
   } catch {
-    setSyncCopy("端末への保存に失敗", "ブラウザの保存領域を確認してください");
+    setSyncCopy("saveFailed", "checkStorage");
   }
 }
 
@@ -188,13 +216,14 @@ function renderWeeks() {
 }
 
 function renderTabs() {
+  const weekdays = getWeekdays(language);
   elements.tabs.replaceChildren(...dates.map((date, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "day-tab";
     button.dataset.active = String(date === activeDate);
     button.setAttribute("aria-pressed", String(date === activeDate));
-    button.innerHTML = `<span>${WEEKDAYS[index]}</span><small>${formatMonthDay(date)}</small>`;
+    button.innerHTML = `<span>${weekdays[index]}</span><small>${formatMonthDay(date)}</small>`;
     button.addEventListener("click", () => {
       activeDayIndex = index;
       activeDate = date;
@@ -213,7 +242,7 @@ function renderChecklist() {
     const section = document.createElement("section");
     section.className = "area";
     const title = document.createElement("h3");
-    title.textContent = area;
+    title.textContent = getAreaLabel(area, language);
     section.append(title);
 
     for (const action of actions) {
@@ -227,7 +256,7 @@ function renderChecklist() {
       content.className = "check-content";
       const title = document.createElement("strong");
       title.className = "action-title";
-      title.textContent = action.title;
+      title.textContent = localize(action, "title", language);
       const meta = document.createElement("span");
       meta.className = "action-meta";
 
@@ -269,7 +298,7 @@ function renderChecklist() {
   if (groups.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty-actions";
-    empty.textContent = "この週のアクションはまだ設定されていません。";
+    empty.textContent = t(language, "emptyActions");
     elements.checklist.replaceChildren(empty);
     return;
   }
@@ -277,6 +306,7 @@ function renderChecklist() {
 }
 
 function render() {
+  if (!plan) return;
   renderWeeks();
   renderTabs();
   renderChecklist();
@@ -341,16 +371,25 @@ async function start() {
   }
 }
 
+function applyLanguage(next) {
+  language = next;
+  applyStaticText(document, language);
+  renderSyncCopy();
+  updateSyncButton();
+  librarySheet.refresh();
+  render();
+}
+
 function setupLibrarySheet() {
   const backdrop = document.querySelector("#library-sheet");
   const title = document.querySelector("#library-sheet-title");
   const list = document.querySelector("#library-sheet-list");
   const close = document.querySelector("#library-sheet-close");
   let lastTrigger = null;
+  let openLibrary = null;
 
-  function openSheet(library, trigger) {
-    lastTrigger = trigger;
-    title.textContent = library.title;
+  function renderSheet(library) {
+    title.textContent = localize(library, "title", language);
     list.replaceChildren(...library.items.map((entry) => {
       const link = document.createElement("a");
       link.className = "library-sheet-item";
@@ -358,9 +397,9 @@ function setupLibrarySheet() {
       const text = document.createElement("span");
       text.className = "library-sheet-item-text";
       const name = document.createElement("strong");
-      name.textContent = entry.title;
+      name.textContent = localize(entry, "title", language);
       const detail = document.createElement("span");
-      detail.textContent = entry.description;
+      detail.textContent = localize(entry, "description", language);
       text.append(name, detail);
       const chevron = document.createElement("span");
       chevron.className = "library-sheet-chevron";
@@ -369,6 +408,12 @@ function setupLibrarySheet() {
       link.append(text, chevron);
       return link;
     }));
+  }
+
+  function openSheet(library, trigger) {
+    lastTrigger = trigger;
+    openLibrary = library;
+    renderSheet(library);
     backdrop.hidden = false;
     document.body.classList.add("sheet-open");
     requestAnimationFrame(() => backdrop.classList.add("is-open"));
@@ -377,6 +422,7 @@ function setupLibrarySheet() {
 
   function closeSheet() {
     if (backdrop.hidden) return;
+    openLibrary = null;
     backdrop.classList.remove("is-open");
     document.body.classList.remove("sheet-open");
     const finish = () => {
@@ -394,6 +440,10 @@ function setupLibrarySheet() {
     button.addEventListener("click", () => openSheet(library, button));
   }
 
+  librarySheet.refresh = () => {
+    if (openLibrary) renderSheet(openLibrary);
+  };
+
   close.addEventListener("click", closeSheet);
   backdrop.addEventListener("click", (event) => {
     if (event.target === backdrop) closeSheet();
@@ -403,5 +453,8 @@ function setupLibrarySheet() {
   });
 }
 
+applyStaticText(document, language);
+renderSyncCopy();
+setupLanguageSwitch(document, language, applyLanguage);
 setupLibrarySheet();
 start();

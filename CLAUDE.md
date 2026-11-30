@@ -34,6 +34,14 @@
 - チェックリストは `plans/week-01.json`〜`week-12.json` の12週分をすべて読み込むため、次の12週間を始めるときは12週分のファイルをまとめて作る。
 - `plans/` に週のファイルがない間は、GitHub Pagesのデプロイを止めて、直前に公開したサイトを残す。
 
+## Webページの言語設定
+
+- GitHub Pagesのチェックリスト（`docs/index.html`）とNotes（`docs/library.html`）は、EN/JAボタンで英語と日本語を切り替えられる。既定は英語で、選択は端末に保存される。
+- `plans/week-XX.json` にアクションを追加・変更するときは、各アクションの `title` の直後に英語訳の `titleEn` を必ず付ける。READMEとsync-workerは日本語の `title` を使う。
+- 新しい分野（`area`）を使うときは、`docs/i18n.mjs` の `AREA_LABELS` に英語名を追加する。
+- `notes/` のノートを追加・更新するときは、`notes/en/` の英語版も同じ内容に更新する。新しいノートは `docs/note-core.mjs` の `NOTES` に `titleEn`・`descriptionEn`・`fileNameEn` を設定する。英語版がない資料は日本語のまま表示され、日本語版のみである旨が表示される。
+- 画面の文言を追加するときは、`docs/i18n.mjs` の `STRINGS` の `en` と `ja` の両方に追加する。
+
 ## notesの書式
 
 - `notes/` のファイルには、ファイル名と重複する先頭のタイトル見出しを付けない。最上位のセクション見出しを `#` から始める。
