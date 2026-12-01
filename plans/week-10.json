@@ -66,7 +66,9 @@
       "title": "AI-StudyのMemoとGoToMarket以外では日本語を使わない",
       "titleEn": "Don't use Japanese except for AI-Study memos and GoToMarket",
       "targetPerWeek": 7,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "week-10-action-08",
@@ -74,7 +76,9 @@
       "title": "9時までに仕事を終える",
       "titleEn": "Finish work by 9:00",
       "targetPerWeek": 4,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "week-10-action-09",
@@ -112,7 +116,9 @@
       "title": "平日に22時までにお風呂を上がる",
       "titleEn": "Be out of the bath by 22:00 on weekdays",
       "targetPerWeek": 4,
-      "completedDays": []
+      "completedDays": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "week-10-action-13",
