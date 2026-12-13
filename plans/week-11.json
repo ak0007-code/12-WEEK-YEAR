@@ -29,22 +29,6 @@
       "completedDays": []
     },
     {
-      "id": "week-11-action-04",
-      "area": "英語",
-      "title": "日本人と週2回以上遊ばない",
-      "titleEn": "Don't hang out with Japanese people twice or more a week",
-      "targetPerWeek": 1,
-      "completedDays": []
-    },
-    {
-      "id": "week-11-action-05",
-      "area": "英語",
-      "title": "ボランティアをする",
-      "titleEn": "Volunteer",
-      "targetPerWeek": 1,
-      "completedDays": []
-    },
-    {
       "id": "week-11-action-06",
       "area": "英語",
       "title": "独り言英語を話す",
@@ -55,8 +39,8 @@
     {
       "id": "week-11-action-07",
       "area": "英語",
-      "title": "AI-StudyのMemoとGoToMarket以外では日本語を使わない",
-      "titleEn": "Don't use Japanese except for AI-Study memos and GoToMarket",
+      "title": "Daily MemoとGoToMarket以外では日本語を使わない",
+      "titleEn": "Don't use Japanese except for Daily Memo and GoToMarket",
       "targetPerWeek": 7,
       "completedDays": []
     },
@@ -89,22 +73,6 @@
       "area": "心体",
       "title": "マインドフルネスをする",
       "titleEn": "Practice mindfulness",
-      "targetPerWeek": 4,
-      "completedDays": []
-    },
-    {
-      "id": "week-11-action-12",
-      "area": "心体",
-      "title": "平日に22時までにお風呂を上がる",
-      "titleEn": "Be out of the bath by 22:00 on weekdays",
-      "targetPerWeek": 4,
-      "completedDays": []
-    },
-    {
-      "id": "week-11-action-13",
-      "area": "心体",
-      "title": "平日に23:30までにイヤホンを付けてリラックスモードに入る",
-      "titleEn": "Put on earphones and switch to relax mode by 23:30 on weekdays",
       "targetPerWeek": 4,
       "completedDays": []
     },
