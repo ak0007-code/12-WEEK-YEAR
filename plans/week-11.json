@@ -10,7 +10,9 @@
       "title": "3時間以上英語を勉強する",
       "titleEn": "Study English for 3+ hours",
       "targetPerWeek": 7,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-14"
+      ]
     },
     {
       "id": "week-11-action-02",
@@ -19,7 +21,8 @@
       "titleEn": "Write down my English learning takeaways",
       "targetPerWeek": 4,
       "completedDays": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ]
     },
     {
