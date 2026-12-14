@@ -52,7 +52,9 @@
       "title": "9時までに仕事を終える",
       "titleEn": "Finish work by 9:00",
       "targetPerWeek": 4,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-14"
+      ]
     },
     {
       "id": "week-11-action-09",
@@ -68,7 +70,9 @@
       "title": "昼間にリラックスしすぎない",
       "titleEn": "Don't over-relax during the day",
       "targetPerWeek": 5,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-14"
+      ]
     },
     {
       "id": "week-11-action-11",
@@ -92,7 +96,9 @@
       "title": "ジュース・アイス・お菓子・揚げ物を食べない",
       "titleEn": "No juice, ice cream, snacks, or fried food",
       "targetPerWeek": 7,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-14"
+      ]
     },
     {
       "id": "week-11-action-16",
@@ -100,7 +106,9 @@
       "title": "人間性ノートを確認する",
       "titleEn": "Review the Character note",
       "targetPerWeek": 7,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-14"
+      ]
     }
   ]
 }
