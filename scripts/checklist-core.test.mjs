@@ -200,3 +200,94 @@ test("no stored state starts from the plan", () => {
   assert.deepEqual(resolved.state, createInitialState(plan));
   assert.equal(resolved.dirty, false);
 });
+
+const loadCurrentPlans = () => Promise.all(currentPlanFiles.map(async (name) =>
+  JSON.parse(await readFile(new URL(`../plans/${name}`, import.meta.url), "utf8"))
+));
+
+test("a skipped week between plans opens the next upcoming week that has actions", async (t) => {
+  if (currentPlanFiles.length === 0) return t.skip("no plans until the next cycle starts");
+  const plans = await loadCurrentPlans();
+  // 2026-12-13 (Vancouver) is the skipped return-to-Japan week: Week 11 starts 12/14, Week 12 is empty
+  for (const date of ["2026-12-07", "2026-12-10", "2026-12-13"]) {
+    assert.equal(getAutomaticSelection(plans, date).week, 11, date);
+  }
+  assert.equal(getAutomaticSelection(plans, "2026-12-13").dayIndex, 6);
+});
+
+test("dates inside a plan still open that plan", async (t) => {
+  if (currentPlanFiles.length === 0) return t.skip("no plans until the next cycle starts");
+  const plans = await loadCurrentPlans();
+  assert.deepEqual(getAutomaticSelection(plans, "2026-12-14"), { week: 11, dayIndex: 0 });
+  assert.deepEqual(getAutomaticSelection(plans, "2026-12-20"), { week: 11, dayIndex: 6 });
+  assert.deepEqual(getAutomaticSelection(plans, "2026-12-03"), { week: 10, dayIndex: 3 });
+});
+
+test("a gap skips an empty upcoming week and prefers the next week with actions", () => {
+  const plans = [
+    { week: 10, startDate: "2026-11-30", endDate: "2026-12-06", status: "completed", actions: [{ id: "a" }] },
+    { week: 11, startDate: "2026-12-14", endDate: "2026-12-20", status: "upcoming", actions: [] },
+    { week: 12, startDate: "2026-12-21", endDate: "2026-12-27", status: "upcoming", actions: [{ id: "b" }] }
+  ];
+  assert.equal(getAutomaticSelection(plans, "2026-12-09").week, 12);
+});
+
+test("after every plan ends, the nearest week with actions is used instead of an empty last week", () => {
+  const plans = [
+    { week: 11, startDate: "2026-12-14", endDate: "2026-12-20", status: "active", actions: [{ id: "a" }] },
+    { week: 12, startDate: "2026-12-21", endDate: "2026-12-27", status: "upcoming", actions: [] }
+  ];
+  assert.equal(getAutomaticSelection(plans, "2026-12-30").week, 11);
+  const legacy = [
+    { week: 7, startDate: "2026-08-10", endDate: "2026-08-16" },
+    { week: 8, startDate: "2026-08-17", endDate: "2026-08-23" }
+  ];
+  assert.deepEqual(getAutomaticSelection(legacy, "2026-08-24"), { week: 8, dayIndex: 0 });
+});
+
+test("before the first plan starts, the first week with actions is used", () => {
+  const plans = [
+    { week: 1, startDate: "2026-09-28", endDate: "2026-10-04", status: "active", actions: [{ id: "a" }] },
+    { week: 2, startDate: "2026-10-05", endDate: "2026-10-11", status: "upcoming", actions: [] }
+  ];
+  assert.equal(getAutomaticSelection(plans, "2026-09-20").week, 1);
+});
+
+test("stored state from an older plan with removed actions and old dates does not crash", async (t) => {
+  if (!currentPlanFiles.includes("week-11.json")) return t.skip("no week 11");
+  const week11 = JSON.parse(await readFile(new URL("../plans/week-11.json", import.meta.url), "utf8"));
+  const oldDates = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"];
+  const oldIds = Array.from({ length: 16 }, (_, i) => `week-11-action-${String(i + 1).padStart(2, "0")}`);
+  const oldState = Object.fromEntries(oldDates.map((d) => [d, Object.fromEntries(oldIds.map((id) => [id, true]))]));
+  const newDates = getWeekDates(week11);
+  const mixed = { ...oldState, [newDates[0]]: { "week-11-action-01": true, "week-11-action-04": true, "week-11-action-02": "yes" } };
+  const storedValues = [
+    { v: 2, state: mixed, base: oldState, dirty: true },
+    { v: 2, state: mixed, base: oldState, dirty: false },
+    mixed,
+    { v: 2, state: { [newDates[0]]: null, [newDates[1]]: "x", [newDates[2]]: [true] }, base: 7, dirty: "y" },
+    { v: 2, state: [] },
+    [1, 2, 3],
+    "garbage",
+    42
+  ];
+  for (const stored of storedValues) {
+    for (const connected of [true, false]) {
+      const resolved = resolveStoredState(week11, stored, connected);
+      assert.deepEqual(Object.keys(resolved.state), newDates);
+      for (const d of newDates) {
+        assert.deepEqual(Object.keys(resolved.state[d]).sort(), week11.actions.map((a) => a.id).sort());
+      }
+      assert.equal(resolved.state[newDates[0]]["week-11-action-04"], undefined);
+    }
+  }
+  const kept = resolveStoredState(week11, { v: 2, state: mixed, base: oldState, dirty: true }, true);
+  assert.equal(kept.state[newDates[0]]["week-11-action-01"], true);
+  assert.equal(kept.state[newDates[0]]["week-11-action-02"], false);
+});
+
+test("a plan without actions or completedDays still builds a state", () => {
+  assert.deepEqual(createInitialState({ startDate: "2026-12-21", endDate: "2026-12-27" })["2026-12-21"], {});
+  const state = createInitialState({ startDate: "2026-12-14", actions: [{ id: "x" }, null, { id: "y", completedDays: ["2026-12-14"] }] });
+  assert.deepEqual(state["2026-12-14"], { x: false, y: true });
+});

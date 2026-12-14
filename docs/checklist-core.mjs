@@ -32,10 +32,43 @@ export function formatMonthDay(date) {
   return `${value.getUTCMonth() + 1}/${value.getUTCDate()}`;
 }
 
+const hasActions = (plan) => Array.isArray(plan?.actions) && plan.actions.length > 0;
+const byStart = (a, b) => (a.startDate < b.startDate ? -1 : a.startDate > b.startDate ? 1 : a.week - b.week);
+
+// 今日がどのプランにも入らないとき(休み週など)に表示する週を選ぶ。
+// - 次に始まる、アクションのある週を優先する(アクションが空の未来の週は選ばない)
+// - それがなければ、アクションのある週のうち一番近いもの(同じ距離ならactiveな週)
+// - それもなければ従来どおり最新の週
+function chooseFallbackPlan(plans, date) {
+  const valid = plans.filter((plan) => plan && Number.isInteger(plan.week));
+  const upcoming = valid
+    .filter((plan) => typeof plan.startDate === "string" && plan.startDate > date && hasActions(plan))
+    .sort(byStart);
+  if (upcoming.length > 0) return upcoming[0];
+
+  const withActions = valid.filter(hasActions);
+  if (withActions.length > 0) {
+    const distance = (plan) => {
+      if (typeof plan.endDate === "string" && plan.endDate < date) return Date.parse(date) - Date.parse(plan.endDate);
+      if (typeof plan.startDate === "string" && plan.startDate > date) return Date.parse(plan.startDate) - Date.parse(date);
+      return 0;
+    };
+    return [...withActions].sort((a, b) =>
+      distance(a) - distance(b)
+      || Number(b.status === "active") - Number(a.status === "active")
+      || b.week - a.week
+    )[0];
+  }
+  const latest = chooseInitialWeek(valid);
+  return valid.find((plan) => plan.week === latest);
+}
+
 export function getAutomaticSelection(plans, date) {
-  const matchingPlan = plans.find((plan) => plan.startDate <= date && date <= plan.endDate);
+  const list = Array.isArray(plans) ? plans : [];
+  const matchingPlan = list.find((plan) => plan?.startDate <= date && date <= plan?.endDate);
+  const selected = matchingPlan ?? chooseFallbackPlan(list, date);
   return {
-    week: matchingPlan?.week ?? chooseInitialWeek(plans),
+    week: selected?.week ?? chooseInitialWeek(list),
     dayIndex: getDayIndex(date)
   };
 }
@@ -51,11 +84,12 @@ export function getWeekDates(plan) {
 
 export function createInitialState(plan) {
   const dates = getWeekDates(plan);
+  const actions = Array.isArray(plan?.actions) ? plan.actions.filter((action) => action && typeof action.id === "string") : [];
   return Object.fromEntries(
     dates.map((date) => [
       date,
       Object.fromEntries(
-        plan.actions.map((action) => [action.id, action.completedDays.includes(date)])
+        actions.map((action) => [action.id, Array.isArray(action.completedDays) && action.completedDays.includes(date)])
       )
     ])
   );
@@ -66,9 +100,11 @@ export function mergeStoredState(plan, stored) {
   if (!stored || typeof stored !== "object") return initial;
 
   for (const [date, actions] of Object.entries(initial)) {
+    const storedDay = stored[date];
+    if (!storedDay || typeof storedDay !== "object") continue;
     for (const actionId of Object.keys(actions)) {
-      if (typeof stored[date]?.[actionId] === "boolean") {
-        actions[actionId] = stored[date][actionId];
+      if (typeof storedDay[actionId] === "boolean") {
+        actions[actionId] = storedDay[actionId];
       }
     }
   }
@@ -88,11 +124,20 @@ export function serializeStored(state, base, dirty) {
 // - planが前回から更新されていれば(同期結果の反映や他端末の変更)planを採用する
 export function resolveStoredState(plan, stored, connected) {
   const remote = createInitialState(plan);
-  if (!stored || typeof stored !== "object") return { state: remote, base: remote, dirty: false };
+  if (!stored || typeof stored !== "object" || Array.isArray(stored)) return { state: remote, base: remote, dirty: false };
+  try {
+    return resolveStoredStateUnsafe(plan, stored, connected, remote);
+  } catch {
+    // 端末の保存値が想定外の形でも、プランの値で表示を続ける
+    return { state: remote, base: remote, dirty: false };
+  }
+}
 
-  const isV2 = stored.v === 2 && stored.state && typeof stored.state === "object";
+function resolveStoredStateUnsafe(plan, stored, connected, remote) {
+
+  const isV2 = stored.v === 2 && stored.state && typeof stored.state === "object" && !Array.isArray(stored.state);
   const local = mergeStoredState(plan, isV2 ? stored.state : stored);
-  const base = isV2 && stored.base ? mergeStoredState(plan, stored.base) : remote;
+  const base = isV2 && stored.base && typeof stored.base === "object" ? mergeStoredState(plan, stored.base) : remote;
   const dirty = isV2 ? Boolean(stored.dirty) : true;
 
   if (dirty || !connected) return { state: local, base, dirty: dirty || !connected };

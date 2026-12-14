@@ -8,7 +8,7 @@ import {
   resolveStoredState,
   serializeStored,
   setCheck
-} from "./checklist-core.mjs?v=20261126-1";
+} from "./checklist-core.mjs?v=20261214-1";
 import { LIBRARIES } from "./note-core.mjs?v=20261130-1";
 import {
   applyStaticText,
@@ -248,10 +248,10 @@ function renderChecklist() {
     for (const action of actions) {
       const label = document.createElement("label");
       label.className = "check-row";
-      label.dataset.checked = String(Boolean(state[activeDate][action.id]));
+      label.dataset.checked = String(Boolean(state?.[activeDate]?.[action.id]));
       const input = document.createElement("input");
       input.type = "checkbox";
-      input.checked = Boolean(state[activeDate][action.id]);
+      input.checked = Boolean(state?.[activeDate]?.[action.id]);
       const content = document.createElement("span");
       content.className = "check-content";
       const title = document.createElement("strong");
@@ -306,7 +306,7 @@ function renderChecklist() {
 }
 
 function render() {
-  if (!plan) return;
+  if (!plan || !state || !dates) return;
   renderWeeks();
   renderTabs();
   renderChecklist();
@@ -344,9 +344,10 @@ async function start() {
     const today = getDateInTimeZone(new Date(), "America/Vancouver");
     const selection = getAutomaticSelection(loadedPlans, today);
     activeDayIndex = selection.dayIndex;
-    plan = plans.get(selection.week);
-    state = states.get(selection.week);
+    plan = plans.get(selection.week) ?? loadedPlans.find((loadedPlan) => loadedPlan.status === "active") ?? loadedPlans.at(-1);
+    state = states.get(plan.week);
     dates = getWeekDates(plan);
+    if (!dates[activeDayIndex]) activeDayIndex = 0;
     activeDate = dates[activeDayIndex];
     elements.week.textContent = `Week ${plan.week}`;
     elements.period.textContent = `${formatMonthDay(plan.startDate)} – ${formatMonthDay(plan.endDate)}`;
@@ -366,10 +367,26 @@ async function start() {
     navigator.storage?.persist?.().catch(() => {});
     await checkConnection();
     if (meta.get(plan.week)?.dirty && getSession()) scheduleSync();
-  } catch {
-    elements.error.hidden = false;
+  } catch (error) {
+    showStartupError(error);
   }
 }
+
+// 読み込みに失敗したら、原因が分かるようにエラー表示を必ず出す
+function showStartupError(error) {
+  console.error("12 Week Year: failed to start", error);
+  if (!elements.error) return;
+  elements.error.hidden = false;
+  const detail = error?.message ? ` (${error.message})` : "";
+  if (detail && !elements.error.textContent.includes(detail)) elements.error.textContent += detail;
+}
+
+window.addEventListener("error", (event) => {
+  if (!plan) showStartupError(event.error ?? new Error(event.message));
+});
+window.addEventListener("unhandledrejection", (event) => {
+  if (!plan) showStartupError(event.reason);
+});
 
 function applyLanguage(next) {
   language = next;

@@ -61,6 +61,14 @@
       </section>
     </div>
 
-    <script type="module" src="./app.js?v=20261130-1"></script>
+    <script type="module" src="./app.js?v=20261214-1" onerror="document.querySelector('#error').hidden = false"></script>
+    <script>
+      // If a module fails to load and the body stays empty, show the error message.
+      window.addEventListener("error", function (event) {
+        var app = document.querySelector("#app");
+        var error = document.querySelector("#error");
+        if (app && app.hidden && error && event.target === window) error.hidden = false;
+      }, true);
+    </script>
   </body>
 </html>
