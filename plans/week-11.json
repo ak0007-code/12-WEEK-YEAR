@@ -59,7 +59,8 @@
       "titleEn": "Finish work by 9:00",
       "targetPerWeek": 4,
       "completedDays": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ]
     },
     {
@@ -77,7 +78,8 @@
       "titleEn": "Don't over-relax during the day",
       "targetPerWeek": 5,
       "completedDays": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ]
     },
     {
@@ -86,7 +88,9 @@
       "title": "マインドフルネスをする",
       "titleEn": "Practice mindfulness",
       "targetPerWeek": 4,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-15"
+      ]
     },
     {
       "id": "week-11-action-14",
