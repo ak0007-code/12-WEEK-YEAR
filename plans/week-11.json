@@ -97,7 +97,8 @@
       "targetPerWeek": 4,
       "completedDays": [
         "2026-12-15",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-17"
       ]
     },
     {
@@ -106,7 +107,9 @@
       "title": "Apple Watchで睡眠スコアを測る",
       "titleEn": "Track sleep score with Apple Watch",
       "targetPerWeek": 3,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-17"
+      ]
     },
     {
       "id": "week-11-action-15",
