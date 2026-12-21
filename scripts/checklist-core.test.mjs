@@ -283,7 +283,9 @@ test("stored state from an older plan with removed actions and old dates does no
   }
   const kept = resolveStoredState(week11, { v: 2, state: mixed, base: oldState, dirty: true }, true);
   assert.equal(kept.state[newDates[0]]["week-11-action-01"], true);
-  assert.equal(kept.state[newDates[0]]["week-11-action-02"], false);
+  // "yes" は真偽値ではないので無視され、プランに記録された値が残る
+  const planMonday02 = week11.actions.find((x) => x.id === "week-11-action-02")?.completedDays?.includes(newDates[0]) ?? false;
+  assert.equal(kept.state[newDates[0]]["week-11-action-02"], planMonday02);
 });
 
 test("a plan without actions or completedDays still builds a state", () => {
