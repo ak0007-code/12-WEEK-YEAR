@@ -57,7 +57,8 @@
       "titleEn": "Finish work by 9:00",
       "targetPerWeek": 4,
       "completedDays": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ]
     },
     {
@@ -66,7 +67,9 @@
       "title": "運動する",
       "titleEn": "Exercise",
       "targetPerWeek": 3,
-      "completedDays": []
+      "completedDays": [
+        "2026-12-22"
+      ]
     },
     {
       "id": "week-12-action-10",
@@ -75,7 +78,8 @@
       "titleEn": "Don't over-relax during the day",
       "targetPerWeek": 5,
       "completedDays": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ]
     },
     {
@@ -85,7 +89,8 @@
       "titleEn": "Practice mindfulness",
       "targetPerWeek": 4,
       "completedDays": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ]
     },
     {
@@ -103,7 +108,8 @@
       "titleEn": "No juice, ice cream, snacks, or fried food",
       "targetPerWeek": 7,
       "completedDays": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ]
     },
     {
